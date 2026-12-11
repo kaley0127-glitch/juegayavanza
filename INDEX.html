@@ -1,0 +1,1491 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¡Calcula y Avanza! - Aventura de Ecuaciones 3er Grado</title>
+    <!-- Carga de Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Fuentes lúdicas de alto impacto: Lilita One y Nunito -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Nunito', sans-serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+            user-select: none;
+            background: radial-gradient(circle at 22% 18%, #FFFDF5 0%, #FFE6A3 32%, #FBBF64 68%, #E58E3C 100%);
+        }
+
+        .font-cartoon {
+            font-family: 'Lilita One', cursive;
+            letter-spacing: 0.03em;
+        }
+
+        /* Título 3D estilo "¡Calcula y avanza!" */
+        .title-3d {
+            font-family: 'Lilita One', cursive;
+            background: linear-gradient(180deg, #FFF875 0%, #FFCC00 48%, #FF7700 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 4px 0 #4C1259)
+                    drop-shadow(0 -2px 0 #4C1259)
+                    drop-shadow(3px 0 0 #4C1259)
+                    drop-shadow(-3px 0 0 #4C1259)
+                    drop-shadow(0 8px 14px rgba(76, 18, 89, 0.38));
+        }
+
+        /* Cinta azul brillante bajo el título */
+        .ribbon-banner {
+            background: linear-gradient(180deg, #38A1FF 0%, #1060E0 60%, #0942A8 100%);
+            box-shadow: 0 5px 0 #062B73, 0 8px 16px rgba(0, 0, 0, 0.25), inset 0 2px 3px rgba(255, 255, 255, 0.5);
+            border: 3px solid #90CDF4;
+        }
+
+        /* Marco estilo Tablet 3D con soporte naranja */
+        .tablet-frame {
+            background: linear-gradient(145deg, #3A3F4B 0%, #181A20 65%, #0F1115 100%);
+            box-shadow: 0 22px 45px rgba(78, 37, 8, 0.45),
+                        0 11px 0 #F97316,
+                        0 15px 0 #C2410C,
+                        inset 0 2px 5px rgba(255, 255, 255, 0.35);
+            border: 3px solid #525866;
+        }
+
+        .tablet-screen {
+            background: radial-gradient(circle at 50% 0%, #FFFDF9 0%, #FFF6E0 70%, #FDECC8 100%);
+            box-shadow: inset 0 4px 12px rgba(120, 53, 15, 0.1);
+        }
+
+        /* Cubos 3D biselados estilo juguete */
+        .cube-3d-blue {
+            background: linear-gradient(145deg, #60A5FA 0%, #2563EB 65%, #1D4ED8 100%);
+            box-shadow: 0 4px 0 #1E3A8A, inset 0 2px 4px rgba(255,255,255,0.65);
+        }
+        .cube-3d-green {
+            background: linear-gradient(145deg, #4ADE80 0%, #16A34A 65%, #15803D 100%);
+            box-shadow: 0 4px 0 #14532D, inset 0 2px 4px rgba(255,255,255,0.65);
+        }
+        .cube-3d-purple {
+            background: linear-gradient(145deg, #C084FC 0%, #9333EA 65%, #7E22CE 100%);
+            box-shadow: 0 4px 0 #581C87, inset 0 2px 4px rgba(255,255,255,0.65);
+        }
+
+        /* Botones 3D táctiles tipo juguete */
+        .btn-toy {
+            transition: all 0.14s cubic-bezier(0.34, 1.56, 0.64, 1);
+            box-shadow: 0 4px 0 rgba(0, 0, 0, 0.22);
+        }
+        .btn-toy:hover:not(:disabled) {
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 6px 0 rgba(0, 0, 0, 0.22);
+        }
+        .btn-toy:active:not(:disabled) {
+            transform: translateY(3px) scale(0.98);
+            box-shadow: 0 1px 0 rgba(0, 0, 0, 0.22);
+        }
+
+        /* Animaciones del personaje Astro */
+        @keyframes floatCharacter {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-8px) rotate(1.5deg); }
+        }
+        .animate-character {
+            animation: floatCharacter 3.2s ease-in-out infinite;
+        }
+
+        @keyframes celebrateJump {
+            0%, 100% { transform: translateY(0) scale(1); }
+            30% { transform: translateY(-20px) scale(1.07); }
+            55% { transform: translateY(0) scale(0.96); }
+            75% { transform: translateY(-8px) scale(1.03); }
+        }
+        .animate-celebrate {
+            animation: celebrateJump 0.75s ease;
+        }
+
+        @keyframes gentleShake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-8px) rotate(-2deg); }
+            50% { transform: translateX(8px) rotate(2deg); }
+            75% { transform: translateX(-5px) rotate(-1deg); }
+        }
+        .animate-shake {
+            animation: gentleShake 0.55s ease;
+        }
+
+        /* Animación de pulso para la casilla activa en la pista */
+        @keyframes pulseTile {
+            0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(251, 191, 36, 0.7); }
+            50% { transform: scale(1.08); box-shadow: 0 0 0 8px rgba(251, 191, 36, 0); }
+        }
+        .tile-active {
+            animation: pulseTile 1.6s infinite;
+        }
+
+        /* Ocultar flechas del input numérico */
+        input[type=number]::-webkit-inner-spin-button, 
+        input[type=number]::-webkit-outer-spin-button { 
+            -webkit-appearance: none; 
+            margin: 0; 
+        }
+        input[type=number] {
+            -moz-appearance: textfield;
+        }
+
+        #confetti-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 60;
+        }
+    </style>
+</head>
+<body class="flex flex-col items-center justify-between min-h-screen relative">
+
+    <!-- Canvas de Confeti -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- ========================================================== -->
+    <!-- 1. ESCENARIO ILUSTRADO DE AULA (FONDO ARTÍSTICO)           -->
+    <!-- ========================================================== -->
+    <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+        <!-- Luz solar cálida -->
+        <div class="hidden md:block absolute -top-10 -left-10 w-[440px] h-[440px] rounded-full bg-white/35 blur-3xl"></div>
+
+        <!-- Ventana luminosa izquierda -->
+        <div class="hidden md:block absolute top-5 left-5 w-48 h-60 bg-gradient-to-br from-white via-sky-100 to-sky-200/80 rounded-3xl border-8 border-amber-300/90 shadow-lg">
+            <div class="w-full h-1/2 border-b-4 border-amber-300/90"></div>
+            <div class="w-1/2 h-full border-r-4 border-amber-300/90 absolute top-0 left-0"></div>
+        </div>
+
+        <!-- Estantería derecha con Globo Terráqueo -->
+        <div class="hidden lg:flex flex-col items-center absolute top-6 right-6">
+            <svg width="100" height="110" viewBox="0 0 110 120" class="drop-shadow-md">
+                <defs>
+                    <radialGradient id="globeWater" cx="35%" cy="30%" r="70%">
+                        <stop offset="0%" stop-color="#7DD3FC"/>
+                        <stop offset="65%" stop-color="#0284C7"/>
+                        <stop offset="100%" stop-color="#0369A1"/>
+                    </radialGradient>
+                </defs>
+                <path d="M32 106 L78 106 L68 92 L42 92 Z" fill="#92400E"/>
+                <rect x="51" y="80" width="8" height="14" fill="#78350F"/>
+                <path d="M55 12 A38 38 0 1 1 55 88" fill="none" stroke="#F59E0B" stroke-width="6" stroke-linecap="round"/>
+                <circle cx="52" cy="50" r="30" fill="url(#globeWater)"/>
+                <path d="M36 34 Q48 28 56 38 Q63 48 49 58 Q35 55 36 34 Z" fill="#4ADE80"/>
+                <path d="M60 52 Q72 49 74 61 Q65 70 56 63 Z" fill="#22C55E"/>
+                <ellipse cx="42" cy="36" rx="9" ry="5" fill="#FFFFFF" opacity="0.35" transform="rotate(-25 42 36)"/>
+            </svg>
+            <div class="w-36 h-3 bg-gradient-to-b from-amber-500 to-amber-700 rounded-full shadow-md"></div>
+        </div>
+
+        <!-- Mesa de madera brillante en la parte inferior -->
+        <div class="absolute bottom-0 inset-x-0 h-20 sm:h-24 bg-gradient-to-b from-amber-400 via-amber-600 to-amber-900 border-t-4 border-amber-200 shadow-inner"></div>
+    </div>
+
+    <!-- ========================================================== -->
+    <!-- 2. ENCABEZADO SUPERIOR ("¡CALCULA Y AVANZA!")              -->
+    <!-- ========================================================== -->
+    <header class="relative z-10 w-full max-w-4xl mx-auto pt-3 sm:pt-4 px-4 text-center flex flex-col items-center">
+        <div class="flex items-center justify-center gap-2 sm:gap-3">
+            <span class="text-yellow-300 text-2xl sm:text-3xl drop-shadow">✨</span>
+            <h1 class="title-3d text-4xl sm:text-6xl leading-none tracking-wide">
+                ¡Calcula y avanza!
+            </h1>
+            <span class="text-yellow-300 text-2xl sm:text-3xl drop-shadow">✨</span>
+        </div>
+
+        <!-- Cinta azul con subtítulo -->
+        <div class="ribbon-banner inline-flex items-center gap-2 px-5 sm:px-7 py-1 sm:py-1.5 rounded-full -mt-1">
+            <span class="text-yellow-300 text-sm sm:text-base">⭐</span>
+            <p class="text-white font-extrabold text-xs sm:text-base tracking-wide drop-shadow">
+                Pon a prueba tus habilidades matemáticas • 3er Grado
+            </p>
+            <span class="text-yellow-300 text-sm sm:text-base">⭐</span>
+        </div>
+    </header>
+
+    <!-- ========================================================== -->
+    <!-- 3. CONTENEDOR CENTRAL: ASTRO (IZQUIERDA) + TABLET (CENTRO) -->
+    <!-- ========================================================== -->
+    <main class="relative z-10 w-full max-w-6xl mx-auto px-3 sm:px-6 my-auto py-3 flex flex-col lg:flex-row items-center justify-center gap-3 lg:gap-4">
+
+        <!-- PERSONAJE PRINCIPAL ("ASTRO" EL ROBOT ASTRONAUTA) A LA IZQUIERDA (Desktop) -->
+        <div class="hidden lg:flex flex-col items-center w-56 flex-shrink-0 -mr-3 z-20">
+            <div id="desktop-mascot" class="w-56 h-72 animate-character drop-shadow-2xl">
+                <svg viewBox="0 0 260 320" class="w-full h-full">
+                    <defs>
+                        <radialGradient id="robotMetal3D" cx="35%" cy="30%" r="70%">
+                            <stop offset="0%" stop-color="#FFFFFF"/>
+                            <stop offset="55%" stop-color="#E0F2FE"/>
+                            <stop offset="88%" stop-color="#7DD3FC"/>
+                            <stop offset="100%" stop-color="#0284C7"/>
+                        </radialGradient>
+                        <linearGradient id="visor3D" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#1E1B4B"/>
+                            <stop offset="60%" stop-color="#0F172A"/>
+                            <stop offset="100%" stop-color="#312E81"/>
+                        </linearGradient>
+                        <linearGradient id="orangeAccent3D" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#FDE047"/>
+                            <stop offset="50%" stop-color="#F97316"/>
+                            <stop offset="100%" stop-color="#C2410C"/>
+                        </linearGradient>
+                        <radialGradient id="antennaGlow" cx="50%" cy="50%" r="50%">
+                            <stop offset="0%" stop-color="#FEF08A"/>
+                            <stop offset="65%" stop-color="#FACC15"/>
+                            <stop offset="100%" stop-color="#EA580C"/>
+                        </radialGradient>
+                    </defs>
+
+                    <!-- Propulsor y llama inferior -->
+                    <path d="M106 272 L154 272 L144 290 L116 290 Z" fill="#334155"/>
+                    <path d="M118 290 Q130 316 142 290 Z" fill="url(#orangeAccent3D)"/>
+                    <path d="M123 290 Q130 306 137 290 Z" fill="#FEF9C3"/>
+
+                    <!-- Brazos articulados levantados celebrando -->
+                    <path d="M78 192 Q42 162 46 124" stroke="#64748B" stroke-width="14" stroke-linecap="round" fill="none"/>
+                    <path d="M78 192 Q42 162 46 124" stroke="#CBD5E1" stroke-width="6" stroke-linecap="round" fill="none"/>
+                    <circle cx="46" cy="118" r="14" fill="url(#orangeAccent3D)"/>
+                    <circle cx="46" cy="118" r="6" fill="#FEF08A"/>
+
+                    <path d="M182 192 Q218 162 214 124" stroke="#64748B" stroke-width="14" stroke-linecap="round" fill="none"/>
+                    <path d="M182 192 Q218 162 214 124" stroke="#CBD5E1" stroke-width="6" stroke-linecap="round" fill="none"/>
+                    <circle cx="214" cy="118" r="14" fill="url(#orangeAccent3D)"/>
+                    <circle cx="214" cy="118" r="6" fill="#FEF08A"/>
+
+                    <!-- Cuerpo central redondeado -->
+                    <rect x="82" y="176" width="96" height="98" rx="34" fill="url(#robotMetal3D)" stroke="#0369A1" stroke-width="3"/>
+                    <circle cx="80" cy="192" r="16" fill="url(#orangeAccent3D)"/>
+                    <circle cx="180" cy="192" r="16" fill="url(#orangeAccent3D)"/>
+
+                    <!-- Pantalla del pecho -->
+                    <rect x="100" y="196" width="60" height="44" rx="14" fill="url(#visor3D)" stroke="#38BDF8" stroke-width="3"/>
+                    <text x="130" y="226" text-anchor="middle" font-size="24">⭐</text>
+                    <circle cx="112" cy="254" r="5" fill="#4ADE80"/>
+                    <circle cx="130" cy="254" r="5" fill="#FACC15"/>
+                    <circle cx="148" cy="254" r="5" fill="#FB7185"/>
+
+                    <!-- Cuello -->
+                    <rect x="114" y="162" width="32" height="18" rx="6" fill="#475569"/>
+
+                    <!-- Antena superior -->
+                    <rect x="126" y="26" width="8" height="28" rx="4" fill="#64748B"/>
+                    <circle cx="130" cy="22" r="13" fill="url(#antennaGlow)" stroke="#B45309" stroke-width="2"/>
+                    <circle cx="126" cy="18" r="4" fill="#FFFFFF" opacity="0.8"/>
+
+                    <!-- Orejeras -->
+                    <rect x="52" y="92" width="16" height="44" rx="8" fill="url(#orangeAccent3D)" stroke="#9A3412" stroke-width="2"/>
+                    <rect x="192" y="92" width="16" height="44" rx="8" fill="url(#orangeAccent3D)" stroke="#9A3412" stroke-width="2"/>
+
+                    <!-- Casco / Cabeza -->
+                    <rect x="64" y="50" width="132" height="116" rx="48" fill="url(#robotMetal3D)" stroke="#0284C7" stroke-width="3.5"/>
+                    <path d="M92 64 Q130 54 168 64" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" fill="none" opacity="0.85"/>
+
+                    <!-- Visor digital facial -->
+                    <rect x="78" y="72" width="104" height="76" rx="30" fill="url(#visor3D)" stroke="#38BDF8" stroke-width="3"/>
+                    <path d="M90 82 Q115 76 140 80" stroke="#7DD3FC" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.45"/>
+
+                    <!-- Mejillas LED -->
+                    <ellipse cx="94" cy="124" rx="8" ry="4.5" fill="#F43F5E" opacity="0.75"/>
+                    <ellipse cx="166" cy="124" rx="8" ry="4.5" fill="#F43F5E" opacity="0.75"/>
+
+                    <!-- Expresiones faciales dinámicas -->
+                    <g id="desk-face-happy">
+                        <path d="M95 106 Q106 91 117 106" stroke="#38BDF8" stroke-width="5.5" fill="none" stroke-linecap="round"/>
+                        <path d="M143 106 Q154 91 165 106" stroke="#38BDF8" stroke-width="5.5" fill="none" stroke-linecap="round"/>
+                        <path d="M112 122 Q130 144 148 122 Z" fill="#4ADE80"/>
+                    </g>
+                    <g id="desk-face-normal" class="hidden">
+                        <circle cx="106" cy="105" r="10" fill="#38BDF8"/>
+                        <circle cx="109" cy="102" r="3.5" fill="#FFFFFF"/>
+                        <circle cx="154" cy="105" r="10" fill="#38BDF8"/>
+                        <circle cx="157" cy="102" r="3.5" fill="#FFFFFF"/>
+                        <path d="M115 125 Q130 137 145 125" stroke="#4ADE80" stroke-width="5" fill="none" stroke-linecap="round"/>
+                    </g>
+                    <g id="desk-face-sad" class="hidden">
+                        <path d="M98 100 L114 112 M114 100 L98 112" stroke="#FB7185" stroke-width="4.5" stroke-linecap="round"/>
+                        <path d="M146 100 L162 112 M162 100 L146 112" stroke="#FB7185" stroke-width="4.5" stroke-linecap="round"/>
+                        <path d="M116 134 Q130 123 144 134" stroke="#FBBF24" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+                    </g>
+                </svg>
+            </div>
+        </div>
+
+        <!-- ========================================================== -->
+        <!-- TABLET INTERACTIVA (PANTALLA PRINCIPAL DEL APLICATIVO)     -->
+        <!-- ========================================================== -->
+        <div class="tablet-frame w-full max-w-3xl rounded-[2rem] sm:rounded-[2.5rem] p-2.5 sm:p-4 relative">
+            
+            <!-- Cámara frontal decorativa -->
+            <div class="hidden sm:block w-2.5 h-2.5 rounded-full bg-slate-600 border border-slate-400 absolute left-1.5 top-1/2 -translate-y-1/2"></div>
+
+            <!-- Pantalla Interior Luminosa -->
+            <div class="tablet-screen w-full rounded-[1.5rem] sm:rounded-[2rem] p-3.5 sm:p-5 overflow-hidden relative">
+
+                <!-- ==================================================== -->
+                <!-- A. PANTALLA DE BIENVENIDA                            -->
+                <!-- ==================================================== -->
+                <section id="welcome-screen" class="text-center space-y-4 py-2">
+                    <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                        <!-- Avatar compacto de Astro -->
+                        <div class="w-24 h-24 sm:w-28 sm:h-28 animate-character flex-shrink-0">
+                            <svg viewBox="0 0 200 200" class="w-full h-full drop-shadow-md">
+                                <rect x="95" y="14" width="10" height="24" rx="5" fill="#64748B"/>
+                                <circle cx="100" cy="14" r="12" fill="#FACC15" stroke="#B45309" stroke-width="2.5"/>
+                                <rect x="30" y="82" width="14" height="36" rx="7" fill="#F97316"/>
+                                <rect x="156" y="82" width="14" height="36" rx="7" fill="#F97316"/>
+                                <rect x="42" y="38" width="116" height="106" rx="42" fill="#E0F2FE" stroke="#0284C7" stroke-width="4"/>
+                                <rect x="56" y="58" width="88" height="68" rx="26" fill="#0F172A" stroke="#38BDF8" stroke-width="3"/>
+                                <path d="M70 90 Q80 76 90 90" stroke="#38BDF8" stroke-width="5" fill="none" stroke-linecap="round"/>
+                                <path d="M110 90 Q120 76 130 90" stroke="#38BDF8" stroke-width="5" fill="none" stroke-linecap="round"/>
+                                <path d="M84 106 Q100 122 116 106" stroke="#4ADE80" stroke-width="5" fill="none" stroke-linecap="round"/>
+                                <rect x="64" y="148" width="72" height="42" rx="18" fill="#BAE6FD" stroke="#0284C7" stroke-width="3"/>
+                                <text x="100" y="176" text-anchor="middle" font-size="20">⭐</text>
+                            </svg>
+                        </div>
+
+                        <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-4 text-left flex-1 shadow-sm">
+                            <span class="inline-block bg-orange-500 text-white text-xs font-black uppercase px-3 py-0.5 rounded-full mb-1">
+                                ¡Hola, Explorador/a!
+                            </span>
+                            <p class="text-slate-800 font-extrabold text-base sm:text-lg leading-snug">
+                                Soy <span class="text-sky-600">Astro</span> 🤖🚀. ¡Ayúdame a guiar nuestro cohete por la pista resolviendo <span class="text-indigo-700">5 retos de ecuaciones</span>!
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Bloques matemáticos 3D -->
+                    <div class="flex justify-center items-center gap-3 py-1">
+                        <span class="cube-3d-blue w-11 h-11 rounded-2xl text-white font-cartoon text-2xl flex items-center justify-center">+</span>
+                        <span class="w-11 h-11 rounded-2xl bg-gradient-to-b from-rose-400 to-rose-600 text-white font-cartoon text-2xl flex items-center justify-center shadow-md border-b-4 border-rose-800">−</span>
+                        <span class="cube-3d-green w-11 h-11 rounded-2xl text-white font-cartoon text-2xl flex items-center justify-center">×</span>
+                        <span class="cube-3d-purple w-11 h-11 rounded-2xl text-white font-cartoon text-2xl flex items-center justify-center">X</span>
+                        <button type="button" onclick="playWelcomeJingle(true)" title="Escuchar melodía de bienvenida"
+                            class="btn-toy w-11 h-11 rounded-2xl bg-gradient-to-b from-amber-300 to-amber-500 text-amber-950 font-cartoon text-xl flex items-center justify-center border-b-4 border-amber-700 cursor-pointer">
+                            🎵
+                        </button>
+                    </div>
+
+                    <!-- Entrada de nombre -->
+                    <div class="bg-white border-2 border-amber-200 rounded-2xl p-4 space-y-3 shadow-sm">
+                        <label for="player-name" class="block text-lg sm:text-xl font-black text-indigo-900">
+                            Escribe tu nombre para comenzar:
+                        </label>
+                        <input type="text" id="player-name" maxlength="20" placeholder="Tu nombre aquí..."
+                            class="w-full max-w-sm mx-auto block text-center text-2xl font-black text-indigo-800 bg-amber-50/70 border-4 border-amber-300 focus:border-orange-500 focus:outline-none rounded-2xl py-2 px-4 transition"
+                            onkeypress="if(event.key === 'Enter') startGame()">
+
+                        <p id="name-error" class="hidden text-rose-600 font-extrabold text-sm animate-bounce">
+                            ¡Escribe tu nombre para encender el cohete! 🚀
+                        </p>
+
+                        <button onclick="startGame()"
+                            class="btn-toy bg-gradient-to-b from-emerald-400 to-emerald-600 hover:from-emerald-500 hover:to-emerald-700 text-white font-cartoon text-2xl sm:text-3xl py-2.5 px-9 rounded-full border-4 border-emerald-200 cursor-pointer inline-flex items-center gap-2">
+                            <span>¡JUGAR AHORA!</span>
+                            <span>🚀</span>
+                        </button>
+                    </div>
+                </section>
+
+                <!-- ==================================================== -->
+                <!-- B. PANTALLA DE JUEGO                                 -->
+                <!-- ==================================================== -->
+                <section id="game-screen" class="hidden space-y-2.5">
+                    
+                    <!-- BARRA SUPERIOR HUD -->
+                    <div class="flex flex-wrap items-center justify-between gap-1.5 bg-white border-2 border-amber-200 rounded-full px-3 py-1.5 shadow-sm">
+                        <div class="flex items-center gap-2">
+                            <span class="w-7 h-7 rounded-full bg-amber-100 text-amber-800 font-black flex items-center justify-center text-sm border border-amber-300">🚀</span>
+                            <span id="difficulty-label" class="text-xs sm:text-sm font-black text-slate-700">
+                                Ecuaciones • Reto 1
+                            </span>
+                        </div>
+
+                        <div class="flex items-center gap-1.5">
+                            <span id="level-badge" class="bg-amber-50 border border-amber-300 text-amber-900 font-extrabold text-xs px-2.5 py-1 rounded-full">
+                                Ejercicio 1/5
+                            </span>
+                            <span class="bg-emerald-100 border border-emerald-300 text-emerald-800 font-black text-xs px-2.5 py-1 rounded-full inline-flex items-center gap-1">
+                                <span>✔</span><span id="hud-hits">0</span>
+                            </span>
+                            <span class="bg-rose-100 border border-rose-300 text-rose-800 font-black text-xs px-2.5 py-1 rounded-full inline-flex items-center gap-1">
+                                <span>✖</span><span id="hud-misses">0</span>
+                            </span>
+                            <button id="sound-toggle" onclick="toggleSound()" title="Sonido y Voz"
+                                class="w-7 h-7 rounded-full bg-sky-100 hover:bg-sky-200 border border-sky-300 text-sky-800 flex items-center justify-center text-sm cursor-pointer">
+                                <span id="sound-icon">🔊</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- TEMPORIZADOR -->
+                    <div class="flex items-center gap-2 px-1">
+                        <span class="text-xs font-extrabold text-slate-600 whitespace-nowrap">⏱️ Tiempo:</span>
+                        <div class="flex-1 h-3 bg-slate-200 rounded-full overflow-hidden border border-slate-300 p-0.5">
+                            <div id="timer-bar" class="h-full bg-emerald-500 rounded-full transition-all duration-300" style="width: 100%;"></div>
+                        </div>
+                        <span id="timer-text" class="text-xs sm:text-sm font-black text-emerald-700 w-9 text-right">45s</span>
+                    </div>
+
+                    <!-- PISTA DE AVANCE CON SEMÁFORO, COHETE Y META -->
+                    <div class="bg-gradient-to-r from-amber-50 via-yellow-50 to-orange-50 border-2 border-amber-300 rounded-2xl p-2 sm:p-2.5 relative overflow-hidden">
+                        <div class="flex items-center justify-between gap-1.5 sm:gap-2">
+                            <!-- Semáforo de salida -->
+                            <div class="flex flex-col items-center bg-slate-800 px-1.5 py-1 rounded-lg border-2 border-slate-600 shadow">
+                                <span class="w-2 h-2 rounded-full bg-rose-500/40 mb-0.5"></span>
+                                <span class="w-2 h-2 rounded-full bg-amber-400/40 mb-0.5"></span>
+                                <span class="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_6px_#34d399]"></span>
+                            </div>
+
+                            <!-- Camino Azul con Flechas y 5 Estaciones -->
+                            <div class="flex-1 relative flex items-center justify-between px-1 sm:px-3">
+                                <div class="absolute inset-x-2 h-3.5 bg-indigo-900 rounded-full border-2 border-indigo-700 flex items-center justify-around px-4 overflow-hidden">
+                                    <span class="text-[10px] text-sky-300 font-black">› › ›</span>
+                                    <span class="text-[10px] text-sky-300 font-black">› › ›</span>
+                                    <span class="text-[10px] text-sky-300 font-black">› › ›</span>
+                                    <span class="text-[10px] text-sky-300 font-black">› › ›</span>
+                                </div>
+                                <div id="track-nodes" class="relative z-10 w-full flex items-center justify-between"></div>
+                            </div>
+
+                            <!-- Portal de Meta -->
+                            <div class="flex flex-col items-center">
+                                <div class="w-9 h-9 rounded-full bg-gradient-to-tr from-indigo-600 via-sky-400 to-white border-2 border-indigo-900 flex items-center justify-center shadow">
+                                    <span class="text-base">🏁</span>
+                                </div>
+                                <span class="text-[9px] font-black text-indigo-900 uppercase mt-0.5">Meta</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ZONA DE DIÁLOGO DE ASTRO + BALANZA + ECUACIÓN -->
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-2.5 items-stretch">
+                        
+                        <!-- Columna Izquierda: Bocadillo de Astro -->
+                        <div class="md:col-span-4 bg-white border-2 border-orange-200 rounded-2xl p-2.5 flex flex-row md:flex-col items-center justify-center text-center gap-2 shadow-sm">
+                            <div id="tablet-mascot" class="w-14 h-14 md:w-16 md:h-16 flex-shrink-0 animate-character">
+                                <svg viewBox="0 0 200 200" class="w-full h-full">
+                                    <rect x="95" y="14" width="10" height="24" rx="5" fill="#64748B"/>
+                                    <circle cx="100" cy="14" r="12" fill="#FACC15" stroke="#B45309" stroke-width="2.5"/>
+                                    <rect x="30" y="82" width="14" height="36" rx="7" fill="#F97316"/>
+                                    <rect x="156" y="82" width="14" height="36" rx="7" fill="#F97316"/>
+                                    <rect x="42" y="38" width="116" height="116" rx="44" fill="#E0F2FE" stroke="#0284C7" stroke-width="4"/>
+                                    <rect x="56" y="60" width="88" height="72" rx="28" fill="#0F172A" stroke="#38BDF8" stroke-width="3"/>
+                                    <circle cx="80" cy="92" r="9" fill="#38BDF8"/>
+                                    <circle cx="120" cy="92" r="9" fill="#38BDF8"/>
+                                    <path d="M84 112 Q100 126 116 112" stroke="#4ADE80" stroke-width="5" fill="none" stroke-linecap="round"/>
+                                </svg>
+                            </div>
+                            <div class="bg-amber-50 border border-amber-300 rounded-xl p-2 flex-1 flex items-center justify-center w-full">
+                                <p id="astro-message" class="text-xs sm:text-sm font-extrabold text-slate-800 leading-snug">
+                                    ¡Encuentra el valor secreto de la X!
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Columna Derecha: Historia, Balanza y Ecuación -->
+                        <div class="md:col-span-8 bg-white border-2 border-amber-300 rounded-2xl p-2.5 space-y-2 shadow-sm">
+                            <!-- Narrativa -->
+                            <p id="equation-story" class="text-xs sm:text-sm font-bold text-slate-700 bg-sky-50 border border-sky-200 rounded-xl p-2 leading-snug">
+                                Astro guardó estrellas en una caja (X) y encontró 4 más. Ahora tiene 9.
+                            </p>
+
+                            <!-- Balanza Visual Concreta -->
+                            <div class="bg-amber-50/70 border border-amber-200 rounded-xl p-1.5">
+                                <div class="flex items-center justify-center gap-2">
+                                    <div id="scale-left" class="flex-1 bg-white border border-indigo-200 rounded-lg p-1.5 min-h-[40px] flex flex-wrap items-center justify-center gap-1"></div>
+                                    <span class="font-cartoon text-xl text-indigo-700">=</span>
+                                    <div id="scale-right" class="flex-1 bg-white border border-indigo-200 rounded-lg p-1.5 min-h-[40px] flex flex-wrap items-center justify-center gap-1"></div>
+                                </div>
+                            </div>
+
+                            <!-- Ecuación Principal -->
+                            <div id="equation-display" class="font-cartoon text-3xl sm:text-4xl text-center text-indigo-900 bg-gradient-to-r from-yellow-100 via-amber-100 to-yellow-100 border-2 border-amber-400 rounded-xl py-1 tracking-wider">
+                                X + 4 = 9
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- PISTA PASO A PASO SIEMPRE VISIBLE -->
+                    <div id="hint-box" class="bg-emerald-50/90 border-2 border-emerald-300 rounded-2xl p-2.5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
+                        <div class="space-y-0.5 flex-1">
+                            <span class="text-xs font-black text-emerald-800 uppercase tracking-wide flex items-center gap-1">
+                                <span>💡</span> <span>Pista paso a paso:</span>
+                            </span>
+                            <p id="equation-hint" class="text-xs sm:text-sm font-bold text-slate-800 whitespace-pre-line leading-snug">
+                                Paso 1: Resta 9 - 4 para descubrir cuánto vale X.
+                            </p>
+                        </div>
+                        <button type="button" onclick="speakCurrentHint()"
+                            class="btn-toy bg-amber-300 hover:bg-amber-400 text-amber-950 text-xs font-black px-3 py-1.5 rounded-full border-2 border-amber-500 cursor-pointer inline-flex items-center gap-1 self-end sm:self-center flex-shrink-0">
+                            <span>🔊</span><span>Escuchar</span>
+                        </button>
+                    </div>
+
+                    <!-- ZONA DE RESPUESTA + TECLADO NUMÉRICO COMPACTO -->
+                    <div id="answer-controls" class="bg-white border-2 border-indigo-200 rounded-2xl p-2.5 space-y-2">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div class="flex items-center gap-1.5 text-xs sm:text-sm font-black text-indigo-900">
+                                <span>Vidas:</span>
+                                <span id="attempts-hearts" class="text-base">❤️❤️</span>
+                            </div>
+
+                            <div class="flex items-center gap-2">
+                                <span class="font-cartoon text-2xl sm:text-3xl text-orange-600">X =</span>
+                                <input type="number" id="user-answer" placeholder="?" inputmode="numeric"
+                                    class="w-24 sm:w-28 text-center font-cartoon text-2xl sm:text-3xl text-indigo-900 bg-amber-50 border-2 border-indigo-300 focus:border-orange-500 focus:outline-none rounded-xl py-1"
+                                    onkeypress="if(event.key === 'Enter') checkAnswer()">
+                            </div>
+
+                            <button id="check-btn" onclick="checkAnswer()"
+                                class="btn-toy bg-gradient-to-b from-blue-500 to-indigo-600 hover:from-blue-600 hover:to-indigo-700 text-white font-cartoon text-lg sm:text-xl py-1.5 px-5 rounded-xl border-2 border-blue-300 cursor-pointer">
+                                ¡Comprobar! ✨
+                            </button>
+                        </div>
+
+                        <!-- Teclado numérico táctil -->
+                        <div class="grid grid-cols-6 gap-1.5 pt-1">
+                            <button type="button" onclick="appendDigit('1')" class="btn-toy bg-amber-100 hover:bg-amber-200 text-amber-950 font-cartoon text-lg py-1 rounded-xl border-2 border-amber-300">1</button>
+                            <button type="button" onclick="appendDigit('2')" class="btn-toy bg-amber-100 hover:bg-amber-200 text-amber-950 font-cartoon text-lg py-1 rounded-xl border-2 border-amber-300">2</button>
+                            <button type="button" onclick="appendDigit('3')" class="btn-toy bg-amber-100 hover:bg-amber-200 text-amber-950 font-cartoon text-lg py-1 rounded-xl border-2 border-amber-300">3</button>
+                            <button type="button" onclick="appendDigit('4')" class="btn-toy bg-amber-100 hover:bg-amber-200 text-amber-950 font-cartoon text-lg py-1 rounded-xl border-2 border-amber-300">4</button>
+                            <button type="button" onclick="appendDigit('5')" class="btn-toy bg-amber-100 hover:bg-amber-200 text-amber-950 font-cartoon text-lg py-1 rounded-xl border-2 border-amber-300">5</button>
+                            <button type="button" onclick="backspaceDigit()" class="btn-toy bg-rose-100 hover:bg-rose-200 text-rose-700 font-black text-base py-1 rounded-xl border-2 border-rose-300">⌫</button>
+                            
+                            <button type="button" onclick="appendDigit('6')" class="btn-toy bg-amber-100 hover:bg-amber-200 text-amber-950 font-cartoon text-lg py-1 rounded-xl border-2 border-amber-300">6</button>
+                            <button type="button" onclick="appendDigit('7')" class="btn-toy bg-amber-100 hover:bg-amber-200 text-amber-950 font-cartoon text-lg py-1 rounded-xl border-2 border-amber-300">7</button>
+                            <button type="button" onclick="appendDigit('8')" class="btn-toy bg-amber-100 hover:bg-amber-200 text-amber-950 font-cartoon text-lg py-1 rounded-xl border-2 border-amber-300">8</button>
+                            <button type="button" onclick="appendDigit('9')" class="btn-toy bg-amber-100 hover:bg-amber-200 text-amber-950 font-cartoon text-lg py-1 rounded-xl border-2 border-amber-300">9</button>
+                            <button type="button" onclick="appendDigit('0')" class="btn-toy bg-amber-100 hover:bg-amber-200 text-amber-950 font-cartoon text-lg py-1 rounded-xl border-2 border-amber-300">0</button>
+                            <button type="button" onclick="clearDigits()" class="btn-toy bg-slate-100 hover:bg-slate-200 text-slate-700 font-black text-sm py-1 rounded-xl border-2 border-slate-300">C</button>
+                        </div>
+                    </div>
+
+                    <!-- RETROALIMENTACIÓN -->
+                    <div id="feedback-box" class="hidden rounded-2xl p-3 text-center space-y-2 border-2">
+                        <h3 id="feedback-title" class="font-cartoon text-2xl"></h3>
+                        <p id="feedback-explanation" class="text-sm sm:text-base font-extrabold"></p>
+                        <button id="next-btn" onclick="nextChallenge()"
+                            class="btn-toy bg-gradient-to-b from-orange-400 to-orange-600 text-white font-cartoon text-xl py-2 px-7 rounded-full border-2 border-orange-200 cursor-pointer">
+                            Avanzar en la pista ➡️
+                        </button>
+                    </div>
+                </section>
+
+                <!-- ==================================================== -->
+                <!-- C. PANTALLA FINAL DE CELEBRACIÓN                     -->
+                <!-- ==================================================== -->
+                <section id="result-screen" class="hidden text-center space-y-4 py-2">
+                    <div class="inline-block bg-amber-400 text-amber-950 px-5 py-1 rounded-full text-sm font-black shadow">
+                        🏆 ¡Llegaste a la Meta!
+                    </div>
+
+                    <h2 id="final-title" class="font-cartoon text-3xl sm:text-4xl text-indigo-800">
+                        ¡Excelente trabajo!
+                    </h2>
+
+                    <div id="final-stars" class="flex justify-center gap-2 text-4xl sm:text-5xl"></div>
+
+                    <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-4 space-y-2">
+                        <p id="final-score-text" class="text-xl sm:text-2xl font-black text-orange-600">
+                            Obtuviste 5 de 5 estrellas
+                        </p>
+                        <p id="final-astro-msg" class="text-sm sm:text-base font-bold text-slate-700">
+                            ¡Eres un genio de las matemáticas!
+                        </p>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-1">
+                        <button onclick="downloadDiploma()"
+                            class="btn-toy w-full sm:w-auto bg-gradient-to-b from-amber-400 to-orange-500 text-white font-cartoon text-xl py-2.5 px-6 rounded-full border-2 border-amber-200 cursor-pointer inline-flex items-center justify-center gap-2">
+                            <span>🏅</span><span>Descargar Diploma</span>
+                        </button>
+                        <button onclick="resetGame()"
+                            class="btn-toy w-full sm:w-auto bg-gradient-to-b from-emerald-400 to-emerald-600 text-white font-cartoon text-xl py-2.5 px-6 rounded-full border-2 border-emerald-200 cursor-pointer inline-flex items-center justify-center gap-2">
+                            <span>🔄</span><span>Jugar otra vez</span>
+                        </button>
+                    </div>
+                </section>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- ========================================================== -->
+    <!-- 4. ELEMENTOS DECORATIVOS DE ESCRITORIO                     -->
+    <!-- ========================================================== -->
+    <footer class="relative z-10 w-full max-w-5xl mx-auto px-4 pb-2 flex items-end justify-between pointer-events-none">
+        <!-- Pila de libros + Estrellita sonriente + Cubos matemáticos (Izquierda) -->
+        <div class="hidden sm:flex items-end gap-2">
+            <!-- Libros apilados SVG -->
+            <svg width="80" height="60" viewBox="0 0 90 70">
+                <rect x="5" y="46" width="80" height="18" rx="4" fill="#EF4444" stroke="#991B1B" stroke-width="2"/>
+                <rect x="10" y="50" width="68" height="10" rx="2" fill="#FEF2F2"/>
+                <rect x="10" y="28" width="75" height="18" rx="4" fill="#22C55E" stroke="#166534" stroke-width="2"/>
+                <rect x="15" y="32" width="63" height="10" rx="2" fill="#F0FDF4"/>
+                <rect x="4" y="10" width="78" height="18" rx="4" fill="#3B82F6" stroke="#1E40AF" stroke-width="2"/>
+                <rect x="9" y="14" width="66" height="10" rx="2" fill="#EFF6FF"/>
+            </svg>
+
+            <!-- Estrella amarilla sonriente -->
+            <svg width="48" height="48" viewBox="0 0 60 60" class="-ml-2 mb-1">
+                <polygon points="30,4 38,20 56,22 43,35 46,53 30,44 14,53 17,35 4,22 22,20" fill="#FACC15" stroke="#CA8A04" stroke-width="2.5" stroke-linejoin="round"/>
+                <circle cx="24" cy="28" r="2.5" fill="#1E293B"/>
+                <circle cx="36" cy="28" r="2.5" fill="#1E293B"/>
+                <path d="M25 34 Q30 39 35 34" stroke="#1E293B" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            </svg>
+
+            <!-- Cubos 3D (− × ÷) -->
+            <div class="flex items-center gap-1.5 mb-1">
+                <span class="cube-3d-blue w-9 h-9 rounded-xl text-white font-cartoon text-xl flex items-center justify-center">−</span>
+                <span class="cube-3d-green w-9 h-9 rounded-xl text-white font-cartoon text-xl flex items-center justify-center">×</span>
+                <span class="cube-3d-purple w-9 h-9 rounded-xl text-white font-cartoon text-xl flex items-center justify-center">÷</span>
+            </div>
+        </div>
+
+        <!-- Libreta con lápiz + Vaso con lápices de colores (Derecha) -->
+        <div class="hidden sm:flex items-end gap-3 ml-auto">
+            <svg width="90" height="48" viewBox="0 0 100 55">
+                <polygon points="10,45 75,45 90,25 25,25" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+                <line x1="20" y1="32" x2="78" y2="32" stroke="#94A3B8" stroke-width="1.5"/>
+                <line x1="16" y1="38" x2="74" y2="38" stroke="#94A3B8" stroke-width="1.5"/>
+                <rect x="28" y="18" width="48" height="7" rx="2" fill="#FACC15" transform="rotate(8 50 20)"/>
+                <polygon points="75,21 84,25 74,28" fill="#FDE68A" transform="rotate(8 50 20)"/>
+            </svg>
+
+            <svg width="52" height="64" viewBox="0 0 60 72">
+                <rect x="16" y="6" width="7" height="32" rx="2" fill="#EF4444" transform="rotate(-10 18 20)"/>
+                <rect x="26" y="4" width="7" height="34" rx="2" fill="#3B82F6"/>
+                <rect x="36" y="6" width="7" height="32" rx="2" fill="#FACC15" transform="rotate(10 38 20)"/>
+                <path d="M12 28 L48 28 L44 66 L16 66 Z" fill="#F59E0B" stroke="#B45309" stroke-width="2"/>
+            </svg>
+        </div>
+    </footer>
+
+    <!-- ========================================================== -->
+    <!-- 5. LÓGICA DE JUEGO, VOZ, SONIDO Y DIPLOMA                  -->
+    <!-- ========================================================== -->
+    <script>
+        let playerName = "";
+        let currentLevel = 0;
+        let score = 0;
+        let misses = 0;
+        let attemptsLeft = 2;
+        let currentEquation = null;
+        let timerInterval = null;
+        const TIME_PER_QUESTION = 45;
+        let timeLeft = TIME_PER_QUESTION;
+        let isAnswered = false;
+        let soundEnabled = true;
+
+        // --- WEB AUDIO API ---
+        let audioCtx = null;
+
+        function initAudio() {
+            if (!audioCtx) {
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                audioCtx = new AudioContext();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            document.getElementById('sound-icon').textContent = soundEnabled ? '🔊' : '🔇';
+            if (soundEnabled) {
+                initAudio();
+                playClickSound();
+            } else if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+            }
+        }
+
+        function speakText(text) {
+            if (!soundEnabled || !('speechSynthesis' in window)) return;
+            try {
+                window.speechSynthesis.cancel();
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'es-ES';
+                utterance.rate = 0.96;
+                utterance.pitch = 1.18;
+
+                const voices = window.speechSynthesis.getVoices();
+                const spanishVoice = voices.find(v => v.lang.startsWith('es') && (v.name.includes('Google') || v.name.includes('Microsoft') || v.name.includes('Natural')))
+                                  || voices.find(v => v.lang.startsWith('es'));
+                if (spanishVoice) utterance.voice = spanishVoice;
+
+                window.speechSynthesis.speak(utterance);
+            } catch (e) {
+                console.warn("Voz no disponible:", e);
+            }
+        }
+
+        if ('speechSynthesis' in window) {
+            window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+        }
+
+        function playClickSound() {
+            if (!soundEnabled) return;
+            initAudio();
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(540, audioCtx.currentTime);
+            osc.frequency.exponentialRampToValueAtTime(820, audioCtx.currentTime + 0.08);
+            gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.08);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start();
+            osc.stop(audioCtx.currentTime + 0.09);
+        }
+
+        function playWinSound() {
+            if (!soundEnabled) return;
+            initAudio();
+            const notes = [523.25, 659.25, 783.99, 1046.50];
+            notes.forEach((freq, idx) => {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'triangle';
+                const t = audioCtx.currentTime + idx * 0.1;
+                osc.frequency.setValueAtTime(freq, t);
+                gain.gain.setValueAtTime(0.01, t);
+                gain.gain.linearRampToValueAtTime(0.25, t + 0.03);
+                gain.gain.exponentialRampToValueAtTime(0.001, t + 0.35);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start(t);
+                osc.stop(t + 0.36);
+            });
+        }
+
+        function playLoseSound() {
+            if (!soundEnabled) return;
+            initAudio();
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sine';
+            const now = audioCtx.currentTime;
+            osc.frequency.setValueAtTime(340, now);
+            osc.frequency.linearRampToValueAtTime(230, now + 0.25);
+            osc.frequency.linearRampToValueAtTime(185, now + 0.5);
+            gain.gain.setValueAtTime(0.22, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.55);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now);
+            osc.stop(now + 0.56);
+        }
+
+        function playVictoryFanfare() {
+            if (!soundEnabled) return;
+            initAudio();
+            const melody = [
+                { freq: 523.25, time: 0, dur: 0.15 },
+                { freq: 523.25, time: 0.16, dur: 0.15 },
+                { freq: 523.25, time: 0.32, dur: 0.15 },
+                { freq: 659.25, time: 0.48, dur: 0.35 },
+                { freq: 587.33, time: 0.85, dur: 0.2 },
+                { freq: 659.25, time: 1.08, dur: 0.2 },
+                { freq: 783.99, time: 1.32, dur: 0.6 }
+            ];
+            melody.forEach(n => {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'triangle';
+                const start = audioCtx.currentTime + n.time;
+                osc.frequency.setValueAtTime(n.freq, start);
+                gain.gain.setValueAtTime(0.25, start);
+                gain.gain.exponentialRampToValueAtTime(0.001, start + n.dur);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start(start);
+                osc.stop(start + n.dur + 0.02);
+            });
+        }
+
+        function playTickSound() {
+            if (!soundEnabled) return;
+            initAudio();
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(880, audioCtx.currentTime);
+            gain.gain.setValueAtTime(0.06, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.05);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start();
+            osc.stop(audioCtx.currentTime + 0.06);
+        }
+
+        // Melodía animada al abrir la aplicación
+        let welcomePlayed = false;
+        function playWelcomeJingle(force = false) {
+            if (!soundEnabled) return;
+            if (welcomePlayed && !force) return;
+
+            initAudio();
+            if (audioCtx.state === 'suspended') {
+                // Si el navegador aún espera interacción, lo intentará en el primer toque
+                return;
+            }
+
+            welcomePlayed = true;
+            const jingle = [
+                { freq: 523.25, time: 0.00, dur: 0.14 }, // Do5
+                { freq: 659.25, time: 0.13, dur: 0.14 }, // Mi5
+                { freq: 783.99, time: 0.26, dur: 0.14 }, // Sol5
+                { freq: 1046.50, time: 0.40, dur: 0.28 }, // Do6
+                { freq: 880.00, time: 0.70, dur: 0.16 }, // La5
+                { freq: 1046.50, time: 0.88, dur: 0.42 }  // Do6
+            ];
+
+            jingle.forEach(note => {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'triangle';
+                const start = audioCtx.currentTime + note.time;
+                osc.frequency.setValueAtTime(note.freq, start);
+
+                gain.gain.setValueAtTime(0.01, start);
+                gain.gain.linearRampToValueAtTime(0.22, start + 0.03);
+                gain.gain.exponentialRampToValueAtTime(0.001, start + note.dur);
+
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start(start);
+                osc.stop(start + note.dur + 0.02);
+            });
+        }
+
+        // --- GENERADOR DE 5 RETOS PROGRESIVOS ---
+        function randomInt(min, max) {
+            return Math.floor(Math.random() * (max - min + 1)) + min;
+        }
+
+        function generateChallenge(levelIndex) {
+            let x, a, b, text, story, hint, speechHint, explanation, difficulty, scaleData;
+
+            switch (levelIndex) {
+                case 0:
+                    x = randomInt(2, 9);
+                    a = randomInt(1, 9);
+                    b = x + a;
+                    text = `X + ${a} = ${b}`;
+                    story = `Astro guardó estrellas en una cajita (X) y encontró ${a} estrellas más. Ahora tiene ${b} en total.`;
+                    hint = `Paso 1: Sumamos ${a} para llegar a ${b}.\nPaso 2: Haz lo contrario: resta ${b} − ${a} para descubrir X.`;
+                    speechHint = `Si sumamos ${a} para llegar a ${b}, resta ${b} menos ${a} para descubrir X.`;
+                    explanation = `Como ${x} + ${a} = ${b}, el valor de X es ${x}.`;
+                    difficulty = "Nivel 1 • Muy Fácil";
+                    scaleData = { xCount: 1, op: '+', leftNum: a, rightNum: b };
+                    break;
+
+                case 1:
+                    x = randomInt(6, 15);
+                    a = randomInt(2, x - 1);
+                    b = x - a;
+                    text = `X − ${a} = ${b}`;
+                    story = `El cohete tenía una bolsa con cristales (X), usó ${a} cristales para despegar y le quedaron ${b}.`;
+                    hint = `Paso 1: A X le quitaron ${a} y quedaron ${b}.\nPaso 2: Para recuperar el total inicial, suma ${b} + ${a}.`;
+                    speechHint = `Si a X le quitamos ${a} y quedan ${b}, suma ${b} más ${a} para encontrar X.`;
+                    explanation = `Al sumar ${b} + ${a} obtenemos ${x}, porque ${x} − ${a} = ${b}.`;
+                    difficulty = "Nivel 2 • Fácil";
+                    scaleData = { xCount: 1, op: '-', leftNum: a, rightNum: b };
+                    break;
+
+                case 2:
+                    x = randomInt(5, 18);
+                    a = randomInt(11, 25);
+                    b = a + x;
+                    text = `${a} + X = ${b}`;
+                    story = `Astro ya reunió ${a} puntos de energía y necesita llegar a ${b} para cruzar el puente.`;
+                    hint = `Paso 1: Tenemos ${a} y queremos llegar hasta ${b}.\nPaso 2: Resta ${b} − ${a} para saber cuánto vale X.`;
+                    speechHint = `Tenemos ${a} y queremos llegar a ${b}. Resta ${b} menos ${a} para saber cuánto vale X.`;
+                    explanation = `A ${a} le faltan ${x} para llegar a ${b} (${a} + ${x} = ${b}).`;
+                    difficulty = "Nivel 3 • Intermedio";
+                    scaleData = { xCount: 1, op: '+', leftNum: a, rightNum: b, leftFirst: true };
+                    break;
+
+                case 3:
+                    a = randomInt(2, 5);
+                    x = randomInt(2, 9);
+                    b = a * x;
+                    text = `${a} × X = ${b}`;
+                    story = `Hay ${a} cajas iguales. Si en total hay ${b} gemas repartidas por igual, ¿cuántas tiene cada caja (X)?`;
+                    hint = `Paso 1: El ${a} multiplica a la X para dar ${b}.\nPaso 2: Busca en la tabla del ${a} qué número multiplicado por ${a} da ${b}.`;
+                    speechHint = `Busca en la tabla del ${a}: ¿${a} por qué número nos da ${b}?`;
+                    explanation = `En la tabla del ${a}, ${a} × ${x} = ${b}. ¡X vale ${x}!`;
+                    difficulty = "Nivel 4 • Desafío";
+                    scaleData = { xCount: a, op: '', leftNum: 0, rightNum: b };
+                    break;
+
+                case 4:
+                    a = randomInt(2, 4);
+                    x = randomInt(2, 7);
+                    const c = randomInt(1, 6);
+                    if (Math.random() > 0.4) {
+                        b = (a * x) + c;
+                        text = `${a} × X + ${c} = ${b}`;
+                        story = `¡Reto final! Hay ${a} cofres iguales con monedas (X) y ${c} monedas sueltas. En total suman ${b}.`;
+                        hint = `Paso 1: Primero resta las ${c} sueltas: ${b} − ${c} = ${b - c}.\nPaso 2: Busca en la tabla del ${a} qué número da ${b - c}.`;
+                        speechHint = `Primero resta ${b} menos ${c}, que da ${b - c}. Luego busca en la tabla del ${a} qué número da ${b - c}.`;
+                        explanation = `Primero: ${b} − ${c} = ${a * x}. Luego: ${a} × ${x} = ${a * x}. ¡X vale ${x}!`;
+                        scaleData = { xCount: a, op: '+', leftNum: c, rightNum: b };
+                    } else {
+                        b = (a * x) - c;
+                        text = `${a} × X − ${c} = ${b}`;
+                        story = `¡Reto final! Se llenaron ${a} cofres con energía (X), pero se gastaron ${c} unidades y quedaron ${b}.`;
+                        hint = `Paso 1: Devuelve las ${c} unidades: ${b} + ${c} = ${b + c}.\nPaso 2: Busca en la tabla del ${a} qué número da ${b + c}.`;
+                        speechHint = `Primero suma ${b} más ${c}, que da ${b + c}. Luego busca en la tabla del ${a} qué número da ${b + c}.`;
+                        explanation = `Primero: ${b} + ${c} = ${a * x}. Luego: ${a} × ${x} = ${a * x}. ¡X vale ${x}!`;
+                        scaleData = { xCount: a, op: '-', leftNum: c, rightNum: b };
+                    }
+                    difficulty = "Nivel 5 • ¡Meta Final!";
+                    break;
+            }
+
+            return { x, text, story, hint, speechHint, explanation, difficulty, scaleData };
+        }
+
+        // --- RENDERIZAR PISTA DE AVANCE CON COHETE ---
+        function renderTrack(activeIndex) {
+            const trackEl = document.getElementById('track-nodes');
+            trackEl.innerHTML = '';
+
+            for (let i = 0; i < 5; i++) {
+                const node = document.createElement('div');
+                if (i < activeIndex) {
+                    node.className = 'w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-emerald-400 border-2 border-emerald-700 text-white font-cartoon text-sm flex items-center justify-center shadow';
+                    node.textContent = '⭐';
+                } else if (i === activeIndex) {
+                    node.className = 'tile-active px-2 h-8 sm:h-9 rounded-xl bg-amber-300 border-2 border-orange-600 text-indigo-950 font-cartoon text-sm sm:text-base flex items-center justify-center gap-1 shadow-md';
+                    node.innerHTML = `<span>🚀</span><span>${i + 1}</span>`;
+                } else {
+                    node.className = 'w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-white border-2 border-slate-300 text-slate-500 font-cartoon text-sm flex items-center justify-center shadow-sm';
+                    node.textContent = `${i + 1}`;
+                }
+                trackEl.appendChild(node);
+            }
+        }
+
+        // --- RENDERIZAR BALANZA VISUAL ---
+        function renderVisualScale(scaleData) {
+            const leftEl = document.getElementById('scale-left');
+            const rightEl = document.getElementById('scale-right');
+            leftEl.innerHTML = '';
+            rightEl.innerHTML = '';
+
+            const createXBoxes = () => {
+                const frag = document.createDocumentFragment();
+                for (let i = 0; i < scaleData.xCount; i++) {
+                    const box = document.createElement('span');
+                    box.className = 'inline-flex items-center bg-orange-500 text-white font-cartoon text-xs sm:text-sm px-2 py-0.5 rounded-lg shadow border-b-2 border-orange-700';
+                    box.textContent = '📦 X';
+                    frag.appendChild(box);
+                }
+                return frag;
+            };
+
+            const createNumberTokens = (num, isNegative = false) => {
+                const frag = document.createDocumentFragment();
+                if (num <= 10) {
+                    const wrap = document.createElement('div');
+                    wrap.className = `inline-flex flex-wrap items-center justify-center gap-0.5 px-1.5 py-0.5 rounded-lg ${isNegative ? 'bg-rose-100 border border-rose-300' : 'bg-amber-100 border border-amber-300'}`;
+                    for (let i = 0; i < num; i++) {
+                        const s = document.createElement('span');
+                        s.className = 'text-xs';
+                        s.textContent = isNegative ? '❌' : '⭐';
+                        wrap.appendChild(s);
+                    }
+                    frag.appendChild(wrap);
+                } else {
+                    const badge = document.createElement('span');
+                    badge.className = `inline-flex items-center font-cartoon text-xs sm:text-sm px-2 py-0.5 rounded-lg ${isNegative ? 'bg-rose-200 text-rose-900' : 'bg-amber-200 text-amber-950'}`;
+                    badge.textContent = `${isNegative ? '−' : ''}${num} ⭐`;
+                    frag.appendChild(badge);
+                }
+                return frag;
+            };
+
+            if (scaleData.leftFirst) {
+                leftEl.appendChild(createNumberTokens(scaleData.leftNum));
+                const plus = document.createElement('span');
+                plus.className = 'font-black text-indigo-700 text-sm';
+                plus.textContent = '+';
+                leftEl.appendChild(plus);
+                leftEl.appendChild(createXBoxes());
+            } else {
+                leftEl.appendChild(createXBoxes());
+                if (scaleData.leftNum > 0) {
+                    const op = document.createElement('span');
+                    op.className = 'font-black text-indigo-700 text-sm';
+                    op.textContent = scaleData.op === '-' ? '−' : scaleData.op;
+                    leftEl.appendChild(op);
+                    leftEl.appendChild(createNumberTokens(scaleData.leftNum, scaleData.op === '-'));
+                }
+            }
+
+            rightEl.appendChild(createNumberTokens(scaleData.rightNum));
+        }
+
+        // --- TECLADO NUMÉRICO ---
+        function appendDigit(d) {
+            if (isAnswered) return;
+            const input = document.getElementById('user-answer');
+            if (input.value.length < 3) {
+                playClickSound();
+                input.value += d;
+            }
+        }
+
+        function backspaceDigit() {
+            if (isAnswered) return;
+            const input = document.getElementById('user-answer');
+            if (input.value.length > 0) {
+                playClickSound();
+                input.value = input.value.slice(0, -1);
+            }
+        }
+
+        function clearDigits() {
+            if (isAnswered) return;
+            playClickSound();
+            document.getElementById('user-answer').value = '';
+        }
+
+        // --- CONTROL DEL JUEGO ---
+        function startGame() {
+            const nameInput = document.getElementById('player-name');
+            const nameError = document.getElementById('name-error');
+            const rawName = nameInput.value.trim();
+
+            if (!rawName) {
+                nameError.classList.remove('hidden');
+                nameInput.focus();
+                playLoseSound();
+                return;
+            }
+
+            nameError.classList.add('hidden');
+            playerName = rawName.charAt(0).toUpperCase() + rawName.slice(1);
+
+            initAudio();
+            playClickSound();
+            speakText(`¡Hola ${playerName}! Bienvenido a Calcula y avanza. ¡Resolvamos juntos estos cinco retos de ecuaciones!`);
+
+            currentLevel = 0;
+            score = 0;
+            misses = 0;
+            updateHudCounters();
+
+            document.getElementById('welcome-screen').classList.add('hidden');
+            document.getElementById('result-screen').classList.add('hidden');
+            document.getElementById('game-screen').classList.remove('hidden');
+
+            loadLevel(0);
+        }
+
+        function setCharacterMood(mood) {
+            const happy = document.getElementById('desk-face-happy');
+            const normal = document.getElementById('desk-face-normal');
+            const sad = document.getElementById('desk-face-sad');
+            const deskMascot = document.getElementById('desktop-mascot');
+            const tabMascot = document.getElementById('tablet-mascot');
+
+            [happy, normal, sad].forEach(el => el && el.classList.add('hidden'));
+            [deskMascot, tabMascot].forEach(el => el && el.classList.remove('animate-celebrate', 'animate-shake'));
+
+            if (deskMascot) void deskMascot.offsetWidth;
+            if (tabMascot) void tabMascot.offsetWidth;
+
+            if (mood === 'happy') {
+                if (happy) happy.classList.remove('hidden');
+                if (deskMascot) deskMascot.classList.add('animate-celebrate');
+                if (tabMascot) tabMascot.classList.add('animate-celebrate');
+            } else if (mood === 'sad') {
+                if (sad) sad.classList.remove('hidden');
+                if (deskMascot) deskMascot.classList.add('animate-shake');
+                if (tabMascot) tabMascot.classList.add('animate-shake');
+            } else {
+                if (normal) normal.classList.remove('hidden');
+            }
+        }
+
+        function loadLevel(index) {
+            isAnswered = false;
+            attemptsLeft = 2;
+            updateAttemptsUI();
+            currentEquation = generateChallenge(index);
+
+            document.getElementById('level-badge').textContent = `Ejercicio ${index + 1}/5`;
+            document.getElementById('difficulty-label').textContent = currentEquation.difficulty;
+            renderTrack(index);
+
+            setCharacterMood('normal');
+            const messages = [
+                `¡Toca o escribe el valor de X, ${playerName}!`,
+                `¡Genial, ${playerName}! Sigamos avanzando el cohete.`,
+                `¡Tú puedes, ${playerName}! Mira la balanza y la pista.`,
+                `¡Ya falta poco para la meta, ${playerName}!`,
+                `¡Último reto antes de llegar a la meta, ${playerName}!`
+            ];
+            document.getElementById('astro-message').textContent = messages[index];
+
+            document.getElementById('equation-story').textContent = currentEquation.story;
+            renderVisualScale(currentEquation.scaleData);
+            document.getElementById('equation-display').textContent = currentEquation.text;
+            document.getElementById('equation-hint').textContent = currentEquation.hint;
+
+            const input = document.getElementById('user-answer');
+            input.value = '';
+            input.disabled = false;
+            document.getElementById('check-btn').disabled = false;
+            document.getElementById('answer-controls').classList.remove('hidden');
+            document.getElementById('feedback-box').classList.add('hidden');
+
+            setTimeout(() => input.focus(), 100);
+            startTimer();
+        }
+
+        function updateAttemptsUI() {
+            const hearts = document.getElementById('attempts-hearts');
+            hearts.textContent = attemptsLeft === 2 ? '❤️❤️' : attemptsLeft === 1 ? '❤️🤍' : '🤍🤍';
+        }
+
+        function updateHudCounters() {
+            document.getElementById('hud-hits').textContent = score;
+            document.getElementById('hud-misses').textContent = misses;
+        }
+
+        function speakCurrentHint() {
+            playClickSound();
+            document.getElementById('astro-message').textContent = `¡Escucha esta pista, ${playerName}! 💡`;
+            speakText(currentEquation.speechHint);
+        }
+
+        function startTimer() {
+            clearInterval(timerInterval);
+            timeLeft = TIME_PER_QUESTION;
+            updateTimerUI();
+
+            timerInterval = setInterval(() => {
+                if (isAnswered) {
+                    clearInterval(timerInterval);
+                    return;
+                }
+                timeLeft--;
+                updateTimerUI();
+                if (timeLeft <= 5 && timeLeft > 0) playTickSound();
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    handleTimeOut();
+                }
+            }, 1000);
+        }
+
+        function updateTimerUI() {
+            const timerText = document.getElementById('timer-text');
+            const timerBar = document.getElementById('timer-bar');
+            const pct = (timeLeft / TIME_PER_QUESTION) * 100;
+            timerText.textContent = `${timeLeft}s`;
+            timerBar.style.width = `${pct}%`;
+
+            timerBar.classList.remove('bg-emerald-500', 'bg-amber-400', 'bg-rose-500');
+            timerText.classList.remove('text-emerald-700', 'text-amber-700', 'text-rose-700');
+
+            if (timeLeft > 20) {
+                timerBar.classList.add('bg-emerald-500');
+                timerText.classList.add('text-emerald-700');
+            } else if (timeLeft > 10) {
+                timerBar.classList.add('bg-amber-400');
+                timerText.classList.add('text-amber-700');
+            } else {
+                timerBar.classList.add('bg-rose-500');
+                timerText.classList.add('text-rose-700');
+            }
+        }
+
+        function checkAnswer() {
+            if (isAnswered) return;
+            const input = document.getElementById('user-answer');
+            const userVal = parseInt(input.value, 10);
+
+            if (isNaN(userVal)) {
+                input.focus();
+                return;
+            }
+
+            if (userVal === currentEquation.x) {
+                isAnswered = true;
+                clearInterval(timerInterval);
+                input.disabled = true;
+                document.getElementById('check-btn').disabled = true;
+
+                score++;
+                updateHudCounters();
+                playWinSound();
+                launchConfetti(45);
+                setCharacterMood('happy');
+                document.getElementById('astro-message').textContent = `¡Súper bien, ${playerName}! ¡El cohete avanza! 🚀`;
+                speakText(`¡Excelente ${playerName}! ¡Respuesta correcta!`);
+
+                showFeedback(true, "¡Respuesta Correcta! ⭐", `¡Genial! ${currentEquation.explanation}`);
+            } else {
+                attemptsLeft--;
+                updateAttemptsUI();
+                playLoseSound();
+                setCharacterMood('sad');
+
+                if (attemptsLeft > 0) {
+                    input.value = '';
+                    input.focus();
+                    const tip = userVal < currentEquation.x
+                        ? `El número ${userVal} es muy pequeño. ¡Prueba uno más grande!`
+                        : `El número ${userVal} es muy grande. ¡Prueba uno más pequeño!`;
+                    document.getElementById('astro-message').textContent = `¡Casi, ${playerName}! Te queda 1 vida. ${tip}`;
+                    speakText(`¡Casi ${playerName}! Te queda una oportunidad más. ${tip}`);
+                } else {
+                    isAnswered = true;
+                    clearInterval(timerInterval);
+                    input.disabled = true;
+                    document.getElementById('check-btn').disabled = true;
+
+                    misses++;
+                    updateHudCounters();
+                    document.getElementById('astro-message').textContent = `¡Buen esfuerzo, ${playerName}! Mira la solución:`;
+                    speakText(`¡Buen intento, ${playerName}! La respuesta correcta era ${currentEquation.x}.`);
+
+                    showFeedback(false, "¡Buen intento! 💪", `Pusiste ${userVal}, pero la respuesta correcta era X = ${currentEquation.x}. ${currentEquation.explanation}`);
+                }
+            }
+        }
+
+        function handleTimeOut() {
+            if (isAnswered) return;
+            isAnswered = true;
+            document.getElementById('user-answer').disabled = true;
+            document.getElementById('check-btn').disabled = true;
+
+            misses++;
+            updateHudCounters();
+            playLoseSound();
+            setCharacterMood('sad');
+            document.getElementById('astro-message').textContent = `¡Se acabó el tiempo, ${playerName}!`;
+
+            showFeedback(false, "⏰ ¡Se acabó el tiempo!", `La respuesta correcta era X = ${currentEquation.x}. ${currentEquation.explanation}`);
+        }
+
+        function showFeedback(isSuccess, title, explanation) {
+            const box = document.getElementById('feedback-box');
+            const titleEl = document.getElementById('feedback-title');
+            const expEl = document.getElementById('feedback-explanation');
+            const nextBtn = document.getElementById('next-btn');
+
+            document.getElementById('answer-controls').classList.add('hidden');
+            box.classList.remove('hidden', 'bg-emerald-100', 'border-emerald-400', 'text-emerald-950', 'bg-rose-100', 'border-rose-400', 'text-rose-950');
+
+            if (isSuccess) {
+                box.classList.add('bg-emerald-100', 'border-emerald-400', 'text-emerald-950');
+            } else {
+                box.classList.add('bg-rose-100', 'border-rose-400', 'text-rose-950');
+            }
+
+            titleEl.textContent = title;
+            expEl.textContent = explanation;
+            nextBtn.textContent = currentLevel < 4 ? "Avanzar en la pista ➡️" : "Llegar a la Meta 🏆";
+        }
+
+        function nextChallenge() {
+            playClickSound();
+            currentLevel++;
+            if (currentLevel < 5) {
+                loadLevel(currentLevel);
+            } else {
+                showFinalResults();
+            }
+        }
+
+        function showFinalResults() {
+            document.getElementById('game-screen').classList.add('hidden');
+            document.getElementById('result-screen').classList.remove('hidden');
+
+            setCharacterMood('happy');
+            playVictoryFanfare();
+            launchConfetti(100);
+
+            document.getElementById('final-title').textContent = `¡Felicidades, ${playerName}!`;
+            document.getElementById('final-score-text').textContent = `Obtuviste ${score} de 5 estrellas`;
+
+            setTimeout(() => {
+                speakText(`¡Felicidades ${playerName}! Completaste la pista y obtuviste ${score} de 5 estrellas. ¡Excelente trabajo!`);
+            }, 850);
+
+            const finalStarsEl = document.getElementById('final-stars');
+            finalStarsEl.innerHTML = '';
+            for (let i = 0; i < 5; i++) {
+                const span = document.createElement('span');
+                span.textContent = '⭐';
+                if (i >= score) span.className = 'opacity-25 grayscale';
+                else span.className = 'animate-bounce';
+                finalStarsEl.appendChild(span);
+            }
+
+            document.getElementById('final-astro-msg').textContent = score === 5
+                ? `¡Increíble, ${playerName}! Resolviste todas las ecuaciones y llegaste a la meta con puntaje perfecto.`
+                : `¡Muy buen trabajo, ${playerName}! Sigue practicando para conquistar las 5 estrellas.`;
+        }
+
+        function resetGame() {
+            playClickSound();
+            currentLevel = 0;
+            score = 0;
+            misses = 0;
+            updateHudCounters();
+            document.getElementById('result-screen').classList.add('hidden');
+            document.getElementById('game-screen').classList.remove('hidden');
+            loadLevel(0);
+        }
+
+        // --- DESCARGA DE DIPLOMA PERSONALIZADO ---
+        function downloadDiploma() {
+            playClickSound();
+            const dipCanvas = document.createElement('canvas');
+            dipCanvas.width = 1000;
+            dipCanvas.height = 700;
+            const dCtx = dipCanvas.getContext('2d');
+
+            const grad = dCtx.createLinearGradient(0, 0, 1000, 700);
+            grad.addColorStop(0, '#FFFBEB');
+            grad.addColorStop(1, '#FEF3C7');
+            dCtx.fillStyle = grad;
+            dCtx.fillRect(0, 0, 1000, 700);
+
+            dCtx.strokeStyle = '#F59E0B';
+            dCtx.lineWidth = 22;
+            dCtx.strokeRect(24, 24, 952, 652);
+
+            dCtx.strokeStyle = '#2563EB';
+            dCtx.lineWidth = 6;
+            dCtx.strokeRect(46, 46, 908, 608);
+
+            dCtx.textAlign = 'center';
+            dCtx.fillStyle = '#1E3A8A';
+            dCtx.font = 'bold 44px sans-serif';
+            dCtx.fillText('🏆 DIPLOMA DE EXPLORADOR/A MATEMÁTICO 🏆', 500, 130);
+
+            dCtx.fillStyle = '#4B5563';
+            dCtx.font = 'bold 26px sans-serif';
+            dCtx.fillText('Astro certifica con mucha alegría que:', 500, 205);
+
+            dCtx.fillStyle = '#EA580C';
+            dCtx.font = 'bold 64px sans-serif';
+            dCtx.fillText(playerName.toUpperCase(), 500, 295);
+
+            dCtx.beginPath();
+            dCtx.moveTo(220, 315);
+            dCtx.lineTo(780, 315);
+            dCtx.strokeStyle = '#F59E0B';
+            dCtx.lineWidth = 4;
+            dCtx.stroke();
+
+            dCtx.fillStyle = '#1F2937';
+            dCtx.font = 'bold 28px sans-serif';
+            dCtx.fillText('Completó la pista de "¡Calcula y Avanza!"', 500, 380);
+            dCtx.fillText('Ecuaciones de Primer Grado • 3er Grado', 500, 420);
+
+            let starsStr = '';
+            for (let i = 0; i < 5; i++) starsStr += i < score ? '⭐ ' : '☆ ';
+            dCtx.font = '54px sans-serif';
+            dCtx.fillText(starsStr.trim(), 500, 505);
+
+            dCtx.fillStyle = '#059669';
+            dCtx.font = 'bold 30px sans-serif';
+            dCtx.fillText(`Puntaje Final: ${score} de 5 Estrellas`, 500, 565);
+
+            dCtx.fillStyle = '#6B7280';
+            dCtx.font = 'italic 20px sans-serif';
+            const today = new Date().toLocaleDateString('es-ES');
+            dCtx.fillText(`Otorgado el ${today} • ¡Sigue calculando y avanzando!`, 500, 620);
+
+            const link = document.createElement('a');
+            link.download = `Diploma_Calcula_y_Avanza_${playerName.replace(/\s+/g, '_')}.png`;
+            link.href = dipCanvas.toDataURL('image/png');
+            link.click();
+        }
+
+        // --- CONFETI ---
+        const canvas = document.getElementById('confetti-canvas');
+        const ctx = canvas.getContext('2d');
+        let confettiParticles = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        function launchConfetti(count) {
+            const colors = ['#FACC15', '#FB923C', '#38BDF8', '#4ADE80', '#F43F5E', '#A855F7'];
+            for (let i = 0; i < count; i++) {
+                confettiParticles.push({
+                    x: Math.random() * canvas.width,
+                    y: -20 - Math.random() * 100,
+                    size: Math.random() * 10 + 6,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    speedY: Math.random() * 4 + 2,
+                    speedX: (Math.random() - 0.5) * 4,
+                    rotation: Math.random() * 360,
+                    rotationSpeed: (Math.random() - 0.5) * 10
+                });
+            }
+        }
+
+        function animateConfetti() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (let i = confettiParticles.length - 1; i >= 0; i--) {
+                const p = confettiParticles[i];
+                p.y += p.speedY;
+                p.x += p.speedX;
+                p.rotation += p.rotationSpeed;
+
+                ctx.save();
+                ctx.translate(p.x, p.y);
+                ctx.rotate((p.rotation * Math.PI) / 180);
+                ctx.fillStyle = p.color;
+                ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+                ctx.restore();
+
+                if (p.y > canvas.height + 20) confettiParticles.splice(i, 1);
+            }
+            requestAnimationFrame(animateConfetti);
+        }
+
+        window.onload = function() {
+            animateConfetti();
+            // Intentar reproducir la melodía animada al abrir la aplicación
+            playWelcomeJingle(false);
+        };
+
+        // Respaldo automático en caso de que el navegador bloquee el audio hasta el primer clic o toque
+        ['pointerdown', 'keydown'].forEach(evt => {
+            window.addEventListener(evt, () => {
+                if (!welcomePlayed) {
+                    playWelcomeJingle(false);
+                }
+            }, { once: true });
+        });
+    </script>
+</body>
+</html>
